@@ -1,0 +1,10 @@
+.venv
+.env
+faq.db
+faq.db*
+.python-version
+.vscode/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+uv.lock
