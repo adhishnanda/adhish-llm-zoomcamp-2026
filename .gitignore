@@ -8,3 +8,7 @@ faq.db*
 __pycache__/
 *.pyc
 uv.lock
+faq_vectors2.db
+faq_vectors2.db*
+module-02-vector-search/llm-zoomcamp-hw2/models
+module-02-vector-search/llm-zoomcamp-hw2/.venv
