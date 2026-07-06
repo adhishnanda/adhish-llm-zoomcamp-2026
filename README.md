@@ -12,7 +12,7 @@ The goal of this course is to gain hands-on experience in building production-re
 |---------|:------:|
 | ✅ Module 01 – Agentic RAG | Completed |
 | ✅ Module 02 – Vector Search | Completed |
-| ⏳ Module 03 – Orchestration | In Progress |
+| ✅ Module 03 – Orchestration | Completed |
 | ⏳ Module 04 – Evaluation | Pending |
 | ⏳ Module 05 – Monitoring | Pending |
 | ⏳ Module 06 – Best Practices | Pending |
@@ -90,6 +90,40 @@ Implemented:
 
 ---
 
+# Module 03 – Orchestration
+
+This module orchestrates LLM workflows as production-style pipelines using **Kestra**, running locally via Docker Compose. It moves beyond notebook scripts into declarative, YAML-defined flows with secrets management and token usage monitoring.
+
+## Topics Covered
+
+- Workflow Orchestration
+- Kestra
+- Docker Compose
+- YAML-based Workflows
+- AI Agents
+- RAG Workflows
+- Web Search Integration (Tavily)
+- Token Usage Monitoring
+- Deterministic Workflows vs. Flexible AI Agents
+- Secrets Management via Environment Variables
+
+## Contents
+
+### Homework 3
+
+Implemented six Kestra flows:
+
+- Baseline LLM chat without RAG (to highlight hallucination/staleness)
+- RAG with static document ingestion and an embedding store
+- RAG with live web search retrieval (Tavily)
+- A simple multi-step AI agent with token usage logging
+- An autonomous web research agent that decides its own search strategy
+- A multi-agent system where one agent delegates research to another
+
+See [`module-03-orchestration/README.md`](module-03-orchestration/README.md) for full details, architecture notes, and setup instructions.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -105,6 +139,11 @@ LLM_Zoomcamp_2026/
 │   ├── vector_search_persistent.ipynb
 │   └── README.md
 │
+├── module-03-orchestration/
+│   ├── flows/
+│   ├── docker-compose.yml
+│   └── README.md
+│
 └── README.md
 ```
 
@@ -116,11 +155,15 @@ LLM_Zoomcamp_2026/
 - NumPy
 - ONNX Runtime
 - OpenAI API
+- Google Gemini API
+- Tavily API
 - MinSearch
 - GitSource
 - ToyAIKit
 - SQLite
 - PostgreSQL (PGVector)
+- Kestra
+- Docker & Docker Compose
 - Jupyter Notebook
 - UV Package Manager
 - VS Code
@@ -137,6 +180,7 @@ Through this course I am developing practical skills in:
 - Hybrid Search
 - Tool Calling
 - Semantic Retrieval
+- Workflow Orchestration
 - LLM Evaluation
 - AI Engineering
 - Production-ready LLM Applications

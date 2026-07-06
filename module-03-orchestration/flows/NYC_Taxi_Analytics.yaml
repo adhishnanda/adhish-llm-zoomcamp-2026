@@ -1,0 +1,47 @@
+id: kingfisher_453529
+xtid: kingfisher_453529
+Conteid: kingfisher_453529
+namespace: zoomcamp
+
+tasks:
+  - id: download_nyc_taxi_data
+    type: io.kestra.plugin.core.http.Download
+    uri: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2023-01.csv
+    saveAs: nyc_taxi_data.csv
+
+  - id: upload_to_gcs
+    type: io.kestra.plugin.gcp.gcs.Upload
+    from: "{{ outputs.download_nyc_taxi_data.uri }}"
+    to: gs://your-gcs-bucket/nyc_taxi/nyc_taxi_data.csv # Replace with your GCS bucket and path
+
+  - id: load_to_bigquery
+    type: io.kestra.plugin.gcp.bigquery.LoadFromGcs
+    from:
+      - "{{ outputs.upload_to_gcs.uri }}"
+    destinationTable: your_project_id.your_dataset.nyc_taxi_data # Replace with your BigQuery project, dataset, and table
+    format: CSV
+    autodetect: true
+    csvOptions:
+      skipLeadingRows: 1
+      allowJaggedRows: true
+      fieldDelimiter: ","
+    createDisposition: CREATE_IF_NEEDED
+    writeDisposition: WRITE_TRUNCATE
+
+  - id: soda_data_quality_check
+    type: io.kestra.plugin.soda.Scan
+    configuration:
+      data_source kestra:
+        type: bigquery
+        connection:
+          project_id: your_project_id # Replace with your BigQuery project ID
+          dataset: your_dataset # Replace with your BigQuery dataset
+          account_info_json: "{{ secret('GCP_CREDS') }}" # Ensure you have a secret named 'GCP_CREDS' with your service account key
+    checks:
+      checks for nyc_taxi_data:
+        # Replace with your BigQuery table name
+        - row_count > 0
+        - missing_count(vendor_id) = 0 # Replace 'vendor_id' with a relevant column from your table
+        - invalid_count(tpep_pickup_datetime) = 0 # Replace 'tpep_pickup_datetime' with a relevant column from your table
+    requirements:
+      - soda-core-bigquery

@@ -1,14 +1,42 @@
-.venv
+# Secrets / environment variables
 .env
-faq.db
-faq.db*
-.python-version
-.vscode/
-.ipynb_checkpoints/
+.env.*
+!.env.example
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# Python
 __pycache__/
 *.pyc
-uv.lock
+.python-version
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor
+.vscode/
+
+# Local / generated databases
+faq.db
+faq.db*
 faq_vectors2.db
 faq_vectors2.db*
+*.sqlite
+*.sqlite3
+
+# Kestra runtime / temporary files
+module-03-orchestration/.kestra/
+module-03-orchestration/storage/
+kestra-wd/
+*.log
+
+# Docker override files (may contain local secrets)
+docker-compose.override.yml
+
+# Model files and large generated artifacts
 module-02-vector-search/llm-zoomcamp-hw2/models
 module-02-vector-search/llm-zoomcamp-hw2/.venv
+*.onnx
