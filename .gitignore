@@ -40,3 +40,12 @@ docker-compose.override.yml
 module-02-vector-search/llm-zoomcamp-hw2/models
 module-02-vector-search/llm-zoomcamp-hw2/.venv
 *.onnx
+module-04-evaluation/models/
+
+# Module 04 generated evaluation outputs
+module-04-evaluation/ground-truth.csv
+module-04-evaluation/ground_truth-new.csv
+module-04-evaluation/rag-answers-new.csv
+module-04-evaluation/rag-evaluations-new.csv
+module-04-evaluation/agent-answers.csv
+module-04-evaluation/agent-evaluations.csv

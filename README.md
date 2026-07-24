@@ -13,7 +13,7 @@ The goal of this course is to gain hands-on experience in building production-re
 | ✅ Module 01 – Agentic RAG | Completed |
 | ✅ Module 02 – Vector Search | Completed |
 | ✅ Module 03 – Orchestration | Completed |
-| ⏳ Module 04 – Evaluation | Pending |
+| ✅ Module 04 – Evaluation | Completed |
 | ⏳ Module 05 – Monitoring | Pending |
 | ⏳ Module 06 – Best Practices | Pending |
 
@@ -124,6 +124,37 @@ See [`module-03-orchestration/README.md`](module-03-orchestration/README.md) for
 
 ---
 
+# Module 04 – Evaluation
+
+This module moves from building RAG and agentic systems to evaluating them, using offline evaluation techniques for both retrieval and generation quality.
+
+## Topics Covered
+
+- Ground Truth Generation
+- Search Evaluation (Hit Rate, MRR)
+- Text vs. Vector vs. Hybrid Search (Reciprocal Rank Fusion)
+- Search Parameter Tuning
+- RAG Answer Evaluation (A -> Q -> A')
+- LLM-as-a-Judge
+- Agent Evaluation (answer + tool-call trajectory)
+
+## Contents
+
+### Homework 4
+
+Implemented:
+
+- Ground-truth question generation from FAQ records with token usage tracking
+- Text, vector, and hybrid (RRF) search over course lesson chunks
+- Hit Rate and MRR evaluation of each retrieval strategy
+- Hybrid search tuning by sweeping the RRF `k` parameter
+- Full RAG pipeline evaluation using an LLM judge with structured scoring
+- Tool-calling agent evaluation, judging both final answers and tool-call trajectories
+
+See [`module-04-evaluation/README.md`](module-04-evaluation/README.md) for full details.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -142,6 +173,12 @@ LLM_Zoomcamp_2026/
 ├── module-03-orchestration/
 │   ├── flows/
 │   ├── docker-compose.yml
+│   └── README.md
+│
+├── module-04-evaluation/
+│   ├── evaluation.ipynb
+│   ├── Homework04.ipynb
+│   ├── rag_agent_evaluation.ipynb
 │   └── README.md
 │
 └── README.md
