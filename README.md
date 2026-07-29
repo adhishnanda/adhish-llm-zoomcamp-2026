@@ -14,8 +14,8 @@ The goal of this course is to gain hands-on experience in building production-re
 | ✅ Module 02 – Vector Search | Completed |
 | ✅ Module 03 – Orchestration | Completed |
 | ✅ Module 04 – Evaluation | Completed |
-| ⏳ Module 05 – Monitoring | Pending |
-| ⏳ Module 06 – Best Practices | Pending |
+| ✅ Module 05 – Monitoring | Completed |
+| ✅ Module 06 – Best Practices | Completed |
 
 ---
 
@@ -155,6 +155,53 @@ See [`module-04-evaluation/README.md`](module-04-evaluation/README.md) for full 
 
 ---
 
+# Module 05 – Monitoring
+
+This module adds observability to a deployed RAG application: a Streamlit chat assistant backed by PostgreSQL for conversation/feedback logging, a monitoring dashboard, and an OpenTelemetry tracing homework that instruments the RAG pipeline and analyzes traces stored in SQLite.
+
+## Topics Covered
+
+- LLM Call Logging (prompt, tokens, cost, response time)
+- PostgreSQL as a Conversation/Feedback Store
+- User Feedback (thumbs up/down) and LLM-as-a-Judge Relevance Scoring
+- Streamlit Monitoring Dashboard (aggregate stats, cost/latency over time, feedback distribution)
+- Docker Compose Stack (Postgres, Grafana, Streamlit)
+- OpenTelemetry Tracing (spans, attributes, exporters)
+- Console and SQLite Span Exporters
+- Querying Collected Traces with SQL
+
+## Contents
+
+### Course Assistant App
+
+Implemented:
+
+- A `RAGBase` pipeline over the DataTalks.Club FAQ dataset, instrumented with an `RAGWithMetrics` subclass that records prompt/completion tokens, cost, and response time per call
+- A Streamlit chat app (`app.py`) that answers questions, saves each conversation to PostgreSQL, collects thumbs up/down feedback, and scores answer relevance with an LLM judge
+- A Streamlit dashboard (`dashboard.py`) showing total conversations, average cost/response time/tokens, cost and latency over time, recent conversations, judge relevance distribution, and user feedback counts
+- A `generate_data.py` script that simulates a live stream of conversations/feedback for testing the dashboard
+- A Docker Compose stack running PostgreSQL, Grafana, and the containerized Streamlit app
+
+### Homework 5 – OpenTelemetry Tracing
+
+Implemented:
+
+- Instrumented the RAG pipeline (`search` -> `llm` -> `rag`) with OpenTelemetry spans, first exporting to the console and then to a custom SQLite span exporter
+- Recorded per-span attributes (`input_tokens`, `output_tokens`, `cost`) on the `llm` span
+- Queried the resulting `traces.db` to compute total duration per span type and the variation in input tokens across repeated runs of the same query
+
+See [`module-05-monitoring/README.md`](module-05-monitoring/README.md) for full details, and [`module-05-monitoring/llm-zoomcamp-hw5/README.md`](module-05-monitoring/llm-zoomcamp-hw5/README.md) for the homework writeup and results.
+
+---
+
+# Module 06 – Best Practices
+
+This module is a reading/conceptual module (no homework or code submitted) covering techniques that improve RAG retrieval quality: hybrid search (merging vector and keyword search in Elasticsearch), document reranking with Reciprocal Rank Fusion, and equivalent implementations in LangChain.
+
+See the [official course materials](https://github.com/DataTalksClub/llm-zoomcamp/tree/main/06-best-practices) for the lessons, notebooks, and reference guide.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -181,6 +228,26 @@ LLM_Zoomcamp_2026/
 │   ├── rag_agent_evaluation.ipynb
 │   └── README.md
 │
+├── module-05-monitoring/
+│   ├── app.py
+│   ├── dashboard.py
+│   ├── assistant.py
+│   ├── metrics.py
+│   ├── ingest.py
+│   ├── judge.py
+│   ├── db_init.py / db_save.py / db_query.py / db_feedback.py
+│   ├── generate_data.py
+│   ├── docker-compose.yaml
+│   ├── Dockerfile
+│   ├── Makefile
+│   ├── llm-zoomcamp-hw5/
+│   │   ├── starter.py
+│   │   ├── openTL.py
+│   │   ├── sqlite_tracing.py
+│   │   ├── q5_q6.py
+│   │   └── README.md
+│   └── README.md
+│
 └── README.md
 ```
 
@@ -200,6 +267,10 @@ LLM_Zoomcamp_2026/
 - SQLite
 - PostgreSQL (PGVector)
 - Kestra
+- Streamlit
+- PostgreSQL
+- Grafana
+- OpenTelemetry
 - Docker & Docker Compose
 - Jupyter Notebook
 - UV Package Manager
@@ -219,6 +290,7 @@ Through this course I am developing practical skills in:
 - Semantic Retrieval
 - Workflow Orchestration
 - LLM Evaluation
+- LLM Observability & Monitoring
 - AI Engineering
 - Production-ready LLM Applications
 
