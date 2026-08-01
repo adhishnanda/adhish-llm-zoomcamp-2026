@@ -1,4 +1,4 @@
-# dlt Homework – Logfire Traces into DuckDB
+# dlt Homework - Logfire Traces into DuckDB
 
 This module instruments the Module 1 FAQ agent with [Logfire](https://logfire.dev)
 (OpenTelemetry tracing for Pydantic AI), then uses [dlt](https://dlthub.com) to
@@ -26,7 +26,7 @@ Configures Logfire (`logfire.configure()`, `logfire.instrument_pydantic_ai()`) a
 
 ### Load Pipeline (`load_logfire.py`)
 
-A dlt resource (`logfire_records`) that queries the last 7 days of spans from Logfire via `LogfireQueryClient.query_json_rows()` and yields them as rows. The dlt pipeline (`logfire_pipeline`) loads them into `logfire_pipeline.duckdb`, dataset `agent_traces`, with `write_disposition="replace"` — each run of `load_logfire.py` replaces the `records` table (and its flattened child tables) with the current 7-day window from Logfire.
+A dlt resource (`logfire_records`) that queries the last 7 days of spans from Logfire via `LogfireQueryClient.query_json_rows()` and yields them as rows. The dlt pipeline (`logfire_pipeline`) loads them into `logfire_pipeline.duckdb`, dataset `agent_traces`, with `write_disposition="replace"` - each run of `load_logfire.py` replaces the `records` table (and its flattened child tables) with the current 7-day window from Logfire.
 
 ### Diagnostics
 
@@ -35,7 +35,7 @@ A dlt resource (`logfire_records`) that queries the last 7 days of spans from Lo
 | `analyze_homework.py` | Table count and column listing for the `agent_traces` schema (dlt's flattened tables) |
 | `find_token_columns.py` | Scans `information_schema` for any table/column with `usage`, `token`, or `attribute` in the name |
 | `check_tokens_logfire.py` | Queries Logfire directly (not DuckDB) for recent `chat` spans and dumps their full `attributes` JSON, to inspect the raw telemetry schema before it's flattened by dlt |
-| `check_agent_usage.py` | Runs the agent once in-process and prints `result.usage` (a `pydantic_ai.usage.RunUsage`) — the fastest way to confirm token accounting works without touching Logfire or DuckDB |
+| `check_agent_usage.py` | Runs the agent once in-process and prints `result.usage` (a `pydantic_ai.usage.RunUsage`) - the fastest way to confirm token accounting works without touching Logfire or DuckDB |
 | `query_tokens.py` | Queries `logfire_pipeline.duckdb` for per-span and total `gen_ai.usage.input_tokens` / `output_tokens` across all loaded `chat` spans |
 
 ## Known Issue: Token Usage Was Reported as Zero
@@ -50,7 +50,7 @@ package straight into `RequestUsage(**kwargs)`. `genai-prices==0.1.0` (which
 satisfies pydantic-ai's own loose `genai-prices>=0.0.70` floor) introduced a
 new field, `output_reasoning_tokens`, that `RequestUsage` doesn't accept.
 The resulting `TypeError` is swallowed by a blanket `except Exception: pass`,
-so extraction silently falls back to zero-token usage on every request —
+so extraction silently falls back to zero-token usage on every request -
 confirmed by reproducing the exact `TypeError` live and by observing that the
 raw OpenAI API response *did* contain correct usage the whole time.
 
@@ -62,7 +62,7 @@ raw OpenAI API response *did* contain correct usage the whole time.
 ```
 
 followed by `uv lock` / `uv sync` at the workspace root. No application or
-library source was modified — this is a dependency-pin fix only.
+library source was modified - this is a dependency-pin fix only.
 
 ## Running Locally
 
@@ -82,14 +82,14 @@ library source was modified — this is a dependency-pin fix only.
 
 ## Generated Artifacts (not tracked in git)
 
-- `logfire_pipeline.duckdb` — the DuckDB database dlt loads into
-- `__pycache__/`, `.venv/` — standard Python build artifacts
+- `logfire_pipeline.duckdb` - the DuckDB database dlt loads into
+- `__pycache__/`, `.venv/` - standard Python build artifacts
 
 ## Technologies Used
 
 - Pydantic AI (agent framework + OpenTelemetry instrumentation)
 - Logfire (trace storage + `LogfireQueryClient` for read-back)
-- dlt (`dlt[duckdb]`) — extraction/load pipeline
+- dlt (`dlt[duckdb]`) - extraction/load pipeline
 - DuckDB — local analytical database for querying loaded traces
 - MinSearch (FAQ text search)
 - UV Package Manager
