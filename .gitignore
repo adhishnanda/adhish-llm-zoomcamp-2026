@@ -57,3 +57,9 @@ module-04-evaluation/rag-answers-new.csv
 module-04-evaluation/rag-evaluations-new.csv
 module-04-evaluation/agent-answers.csv
 module-04-evaluation/agent-evaluations.csv
+
+# dlt-homework
+dlt-homework/.env
+dlt-homework/*.duckdb
+dlt-homework/*.duckdb.wal
+dlt-homework/.dlt/

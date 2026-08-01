@@ -1,0 +1,24 @@
+[project]
+name = "dlt-homework"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "dlt[duckdb]>=1.29.1",
+    "httpx>=0.28.1",
+    "logfire>=4.39.0",
+    "minsearch>=0.1.0",
+    "openai>=2.41.1",
+    "pydantic-ai>=2.8.0",
+    "python-dotenv>=1.2.2",
+    "requests>=2.34.2",
+    # pydantic-ai 2.8.0's RequestUsage.extract() forwards every key from
+    # genai-prices' Usage.__dict__ straight into RequestUsage(**kwargs).
+    # genai-prices>=0.1.0 introduced an `output_reasoning_tokens` extractor
+    # destination that RequestUsage doesn't accept, raising a TypeError that
+    # pydantic-ai swallows silently -- so every span's gen_ai.usage.* tokens
+    # get reported as 0. Pin below the breaking release until pydantic-ai
+    # filters unknown keys.
+    "genai-prices>=0.0.70,<0.1.0",
+]
